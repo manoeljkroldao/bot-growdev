@@ -1,5 +1,9 @@
 require('dotenv').config();
 const { Client, GatewayIntentBits } = require('discord.js');
+const http = require('http'); // <-- Adicionamos isso
+
+// Cria um servidor web "falso" apenas para o Render aprovar o deploy
+http.createServer((req, res) => res.end('GrowBot online!')).listen(process.env.PORT || 3000);
 
 const client = new Client({
   intents: [
